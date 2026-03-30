@@ -1,4 +1,4 @@
-# ⚡ Gemini Serif & Interactive UI
+# ⚡ Gemini Enhanced & Interactive UI
 > **A high-performance aesthetic and functional engine for Google Gemini.**
 
 ![Version](https://img.shields.io/badge/version-1.0.1-orange?style=for-the-badge)
@@ -8,7 +8,7 @@
 ---
 
 ## 🎨 Visión del Proyecto
-Gemini Serif transforma la experiencia plana de Material Design en un entorno de **lectura literaria avanzada** combinado con una **capa de interacción dinámica**. No es solo un tema visual; es un sistema que otorga a la IA la capacidad de generar interfaces reales.
+Gemini Enhanced transforma la experiencia plana de Material Design en un entorno de **lectura literaria avanzada** combinado con una **capa de interacción dinámica**. No es solo un tema visual; es un sistema que otorga a la IA la capacidad de generar interfaces reales.
 
 ---
 
