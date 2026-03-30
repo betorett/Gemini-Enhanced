@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Serif",
+  "version": "1.0.0",
+  "description": "Aplica una estética cálida y serifa a la interfaz de Google Gemini.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "Gemini Serif",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://gemini.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "styles.css", 
+        "mermaid.min.js", 
+        "mermaid-sandbox.html", 
+        "mermaid-sandbox.js",
+        "tailwind.min.js",
+        "lucide.min.js",
+        "ui-widget-sandbox.html",
+        "ui-widget-sandbox.js"
+      ],
+      "matches": ["*://gemini.google.com/*"]
+    }
+  ],
+  "sandbox": {
+    "pages": ["mermaid-sandbox.html", "ui-widget-sandbox.html"]
+  }
+}

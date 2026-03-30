@@ -1,0 +1,680 @@
+/* =============================================
+   GEMINI SERIF — Chrome Extension Stylesheet
+   v1.0.1
+   
+   Contenido idéntico a v1.css (Stylus) pero
+   sin el wrapper @-moz-document (innecesario
+   en extensiones Chrome) + mejoras extra al
+   final que NO tocan tipografía.
+   ============================================= */
+
+
+/* MODO CLARO */
+:root,
+body,
+.theme-host,
+.light-theme {
+    /* Fondos y Superficies */
+    --gem-sys-color--surface: #FAF9F5 !important;
+    --bard-color-synthetic--chat-window-surface: #FAF9F5 !important;
+    --bard-color-surface-dim-tmp: #FAF9F5 !important;
+    --bard-color-sidenav-background-desktop: #EBE8DD !important;
+    --bard-color-sidenav-background-mobile: #EBE8DD !important;
+
+    /* Escala de Contenedores */
+    --gem-sys-color--surface-container-lowest: #FFFFFF !important;
+    --gem-sys-color--surface-container-low: #F2EFE8 !important;
+    --gem-sys-color--surface-container: #E8E5DB !important;
+    --gem-sys-color--surface-container-high: #DFDBCF !important;
+    --gem-sys-color--surface-container-highest: #D6D1C2 !important;
+    --bard-color-synthetic--mat-card-background: #E8E5DB !important;
+
+    /* Textos y Bordes */
+    --gem-sys-color--on-surface: #1C1B1A !important;
+    --gem-sys-color--on-surface-variant: #595753 !important;
+    --gem-sys-color--on-surface-low: #8C8A84 !important;
+    --bard-color-form-field-placeholder: #8C8A84 !important;
+    --gem-sys-color--outline: #C4C0B4 !important;
+    --gem-sys-color--outline-variant: #E0DCD0 !important;
+
+    /* Acento (Terracota) */
+    --gem-sys-color--primary: #D46B4E !important;
+    --gem-sys-color--on-primary: #FFFFFF !important;
+    --gem-sys-color--primary-container: #EADCD8 !important;
+    --gem-sys-color--on-primary-container: #5C2719 !important;
+}
+
+/* MODO OSCURO */
+@media (prefers-color-scheme: dark) {
+
+    :root,
+    body,
+    .theme-host,
+    .dark-theme {
+        --gem-sys-color--surface: #252422 !important;
+        --bard-color-synthetic--chat-window-surface: #252422 !important;
+        --bard-color-surface-dim-tmp: #252422 !important;
+        --bard-color-sidenav-background-desktop: #1A1A19 !important;
+        --bard-color-sidenav-background-mobile: #1A1A19 !important;
+
+        --gem-sys-color--surface-container-lowest: #141413 !important;
+        --gem-sys-color--surface-container-low: #1E1E1D !important;
+        --gem-sys-color--surface-container: #2A2927 !important;
+        --gem-sys-color--surface-container-high: #333230 !important;
+        --gem-sys-color--surface-container-highest: #3C3A38 !important;
+        --bard-color-synthetic--mat-card-background: #2A2927 !important;
+
+        --gem-sys-color--on-surface: #E8E6E1 !important;
+        --gem-sys-color--on-surface-variant: #A6A49F !important;
+        --gem-sys-color--on-surface-low: #7A7874 !important;
+        --bard-color-form-field-placeholder: #7A7874 !important;
+        --gem-sys-color--outline: #4A4845 !important;
+        --gem-sys-color--outline-variant: #333230 !important;
+
+        --gem-sys-color--primary: #D97757 !important;
+        --gem-sys-color--on-primary: #1A1A19 !important;
+        --gem-sys-color--primary-container: #4A281E !important;
+        --gem-sys-color--on-primary-container: #F2E4DF !important;
+    }
+}
+
+/* =========================================
+   2. TIPOGRAFÍA (ESTRUCTURA DE FUENTES)
+   ========================================= */
+
+/* UI General y Panel Izquierdo */
+body,
+nav,
+aside,
+button,
+textarea,
+[data-test-id*="navigation-drawer"],
+.user-query-content,
+.textarea-wrapper,
+.chat-input-container {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+}
+
+/* Saludos y Títulos de Mensajes */
+[data-test-id="greeting-title"],
+[data-test-id="greeting-title"] span,
+.greeting-title,
+h1[data-test-id="message"],
+h1[data-test-id="message"] .message-text {
+    font-family: 'Lora', Georgia, serif !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em !important;
+}
+
+/* Cuerpo de las Respuestas */
+.model-response-text,
+[data-test-id="model-response-text"],
+.markdown {
+    font-family: 'Lora', Georgia, serif !important;
+    font-size: 1.15rem !important;
+    line-height: 1.7 !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* FIX BUG 1: Forzamos la serifa en elementos de flujo y tablas, pero NO usando el comodín '*' global que sobrescribe el código. */
+.markdown p,
+.markdown li,
+.markdown blockquote,
+.markdown table,
+.markdown table *,
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+    font-family: 'Lora', Georgia, serif !important;
+}
+
+/* Código y Monospaciadas */
+code,
+pre,
+kbd,
+samp {
+    font-family: 'Roboto Mono', monospace !important;
+    font-size: 0.95rem !important;
+}
+
+/* =========================================
+   3. COMPONENTES Y REFINAMIENTO UI
+   ========================================= */
+
+/* Sidebar Border */
+.overflow-container,
+[data-test-id="overflow-container"],
+side-navigation-drawer,
+mat-sidenav,
+.mat-mdc-action-list.desktop-controls {
+    border-right: 1px solid var(--gem-sys-color--outline) !important;
+}
+
+/* Caja de Entrada (Chat Input) */
+.text-input-field,
+[data-test-id="chat-input-container"] {
+    border: 1px solid var(--gem-sys-color--outline) !important;
+    border-radius: 20px !important;
+    background-color: var(--gem-sys-color--surface-container-lowest) !important;
+    padding: 4px !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Reset de bordes internos */
+rich-textarea,
+.text-input-field_textarea-wrapper,
+.text-input-field_textarea,
+.ql-editor,
+.textarea {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+/* Sugerencias (Intent Cards) */
+intent-card .card,
+.card-zero-state {
+    background-color: var(--gem-sys-color--surface-container) !important;
+    color: var(--gem-sys-color--on-surface) !important;
+    border: 1px solid var(--gem-sys-color--outline-variant) !important;
+    transition: background-color 0.2s ease !important;
+}
+
+intent-card .card:hover,
+.card-zero-state:hover {
+    background-color: var(--gem-sys-color--surface-container-high) !important;
+}
+
+/* --- FIX BUG 2: Bloques de Código (Estilo y Compatibilidad con Botón de Copia) --- */
+/* Targetizamos el contenedor del bloque de código más que el 'pre' directamente para no romper el layout del botón nativo */
+[data-test-id="code-block"] {
+    border: 1px solid var(--gem-sys-color--outline-variant) !important;
+    border-radius: 8px !important;
+    background-color: var(--gem-sys-color--surface-container-low) !important;
+    overflow: hidden !important;
+    /* Mantiene el borde redondeado con el contenido interno */
+}
+
+/* Ajustamos el padding y el scroll en el elemento 'pre' interno para que el botón de copia (que suele usar posición absoluta) se posicione correctamente */
+[data-test-id="code-block"] pre {
+    padding: 12px !important;
+    margin: 0 !important;
+    background: transparent !important;
+    /* Usamos el fondo del contenedor padre */
+    border: none !important;
+    /* Eliminamos bordes dobles */
+    overflow-x: auto !important;
+    /* Scroll horizontal si es necesario */
+}
+
+/* Citas */
+blockquote,
+.markdown blockquote {
+    border: 1px solid var(--gem-sys-color--outline-variant) !important;
+    border-left: 4px solid var(--gem-sys-color--primary) !important;
+    border-radius: 4px 8px 8px 4px !important;
+    padding: 12px 16px !important;
+    background-color: var(--gem-sys-color--surface-container-lowest) !important;
+    color: var(--gem-sys-color--on-surface-variant) !important;
+}
+
+/* =========================================
+   4. TABLAS (ESTILO SERIFA CLAUDE)
+   ========================================= */
+.markdown table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    width: 100% !important;
+    border: 1px solid var(--gem-sys-color--outline-variant) !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    margin: 16px 0 !important;
+}
+
+.markdown td {
+    border-bottom: 1px solid var(--gem-sys-color--outline-variant) !important;
+    border-right: 1px solid var(--gem-sys-color--outline-variant) !important;
+    padding: 12px 16px !important;
+}
+
+.markdown thead tr td,
+.markdown thead tr td span,
+.markdown thead tr td b {
+    background-color: var(--gem-sys-color--surface-container-highest) !important;
+    border-bottom: 2px solid var(--gem-sys-color--outline) !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+}
+
+.markdown tr:last-child td {
+    border-bottom: none !important;
+}
+
+.markdown td:last-child {
+    border-right: none !important;
+}
+
+
+/* =========================================
+   5. MEJORAS EXTRA (no tocan tipografía)
+   Estas reglas son nuevas respecto a v1.css
+   ========================================= */
+
+/* 5a. Modo oscuro por clase .dark-theme de Gemini (además del media query) */
+body.dark-theme,
+.dark-theme,
+.dark-theme .theme-host {
+    --gem-sys-color--surface: #252422 !important;
+    --bard-color-synthetic--chat-window-surface: #252422 !important;
+    --bard-color-surface-dim-tmp: #252422 !important;
+    --bard-color-sidenav-background-desktop: #1A1A19 !important;
+    --bard-color-sidenav-background-mobile: #1A1A19 !important;
+
+    --gem-sys-color--surface-container-lowest: #141413 !important;
+    --gem-sys-color--surface-container-low: #1E1E1D !important;
+    --gem-sys-color--surface-container: #2A2927 !important;
+    --gem-sys-color--surface-container-high: #333230 !important;
+    --gem-sys-color--surface-container-highest: #3C3A38 !important;
+    --bard-color-synthetic--mat-card-background: #2A2927 !important;
+
+    --gem-sys-color--on-surface: #E8E6E1 !important;
+    --gem-sys-color--on-surface-variant: #A6A49F !important;
+    --gem-sys-color--on-surface-low: #7A7874 !important;
+    --bard-color-form-field-placeholder: #7A7874 !important;
+    --gem-sys-color--outline: #4A4845 !important;
+    --gem-sys-color--outline-variant: #333230 !important;
+
+    --gem-sys-color--primary: #D97757 !important;
+    --gem-sys-color--on-primary: #1A1A19 !important;
+    --gem-sys-color--primary-container: #4A281E !important;
+    --gem-sys-color--on-primary-container: #F2E4DF !important;
+}
+
+/* 5b. Tablas — soporte para th */
+.markdown th {
+    border-bottom: 1px solid var(--gem-sys-color--outline-variant) !important;
+    border-right: 1px solid var(--gem-sys-color--outline-variant) !important;
+    padding: 12px 16px !important;
+}
+
+.markdown thead tr th,
+.markdown thead tr th span,
+.markdown thead tr th b {
+    background-color: var(--gem-sys-color--surface-container-highest) !important;
+    border-bottom: 2px solid var(--gem-sys-color--outline) !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+}
+
+.markdown tr:last-child th {
+    border-bottom: none !important;
+}
+
+.markdown th:last-child {
+    border-right: none !important;
+}
+
+/* 5c. Hover en filas de tabla */
+.markdown tbody tr:hover td,
+.markdown tbody tr:hover th {
+    background-color: var(--gem-sys-color--surface-container) !important;
+    transition: background-color 0.15s ease !important;
+}
+
+/* 5d. Selección de texto */
+::selection {
+    background-color: var(--gem-sys-color--primary-container) !important;
+    color: var(--gem-sys-color--on-primary-container) !important;
+}
+
+/* 5e. Links en respuestas */
+.markdown a,
+.model-response-text a {
+    color: var(--gem-sys-color--primary) !important;
+    text-decoration-color: rgba(212, 107, 78, 0.3) !important;
+    text-underline-offset: 3px !important;
+    transition: text-decoration-color 0.2s ease !important;
+}
+
+.markdown a:hover,
+.model-response-text a:hover {
+    text-decoration-color: var(--gem-sys-color--primary) !important;
+}
+
+/* 5f. Code inline */
+.markdown code:not(pre code) {
+    background-color: var(--gem-sys-color--surface-container) !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+    font-size: 0.88em !important;
+    border: 1px solid var(--gem-sys-color--outline-variant) !important;
+}
+
+/* 5g. Diálogos y Overlays */
+.cdk-overlay-pane .mat-mdc-dialog-surface,
+.mat-mdc-dialog-container .mdc-dialog__surface,
+.mat-mdc-menu-panel {
+    background-color: var(--gem-sys-color--surface-container-low) !important;
+    border: 1px solid var(--gem-sys-color--outline-variant) !important;
+    border-radius: 12px !important;
+}
+
+/* 5h. Focus en el input */
+.text-input-field:focus-within,
+[data-test-id="chat-input-container"]:focus-within {
+    border-color: var(--gem-sys-color--primary) !important;
+    box-shadow: 0 2px 16px rgba(212, 107, 78, 0.12) !important;
+}
+
+/* 5i. Progress/Loading indicators — Color terracota */
+.mat-mdc-progress-spinner .mdc-circular-progress__determinate-circle,
+.mat-mdc-progress-spinner .mdc-circular-progress__indeterminate-circle-graphic circle {
+    stroke: var(--gem-sys-color--primary) !important;
+}
+
+/* 5j. Menú Interactivo (Interactive Options Feature) */
+.gemini-interactive-menu {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 16px 0 24px 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+}
+
+.gemini-interactive-menu li {
+    background-color: var(--gem-sys-color--surface-container-low) !important;
+    border: 1px solid var(--gem-sys-color--outline-variant) !important;
+    border-left: 4px solid var(--gem-sys-color--primary) !important;
+    color: var(--gem-sys-color--on-surface) !important;
+    padding: 12px 18px !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    font-family: 'Inter', system-ui, sans-serif !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02) !important;
+    position: relative !important;
+}
+
+.gemini-interactive-menu li::before {
+    content: none !important;
+    display: none !important;
+}
+
+.gemini-interactive-menu li:hover {
+    background-color: var(--gem-sys-color--surface-container-high) !important;
+    transform: translateY(-2px) !important;
+    border-color: var(--gem-sys-color--primary) !important;
+    box-shadow: 0 4px 10px rgba(212, 107, 78, 0.15) !important;
+}
+
+.gemini-interactive-menu li:active {
+    transform: translateY(0) !important;
+    background-color: var(--gem-sys-color--primary-container) !important;
+}
+
+/* Custom option fallback button */
+.gemini-interactive-menu li.gemini-custom-option {
+    border: 1px dashed var(--gem-sys-color--outline) !important;
+    border-left: 4px solid var(--gem-sys-color--outline) !important;
+    background-color: transparent !important;
+    color: var(--gem-sys-color--on-surface-variant) !important;
+    font-style: italic !important;
+    font-weight: 400 !important;
+    text-align: center !important;
+    margin-top: 4px !important;
+}
+
+.gemini-interactive-menu li.gemini-custom-option:hover {
+    background-color: var(--gem-sys-color--surface-container) !important;
+    border-color: var(--gem-sys-color--outline-variant) !important;
+    color: var(--gem-sys-color--on-surface) !important;
+}
+
+/* =========================================
+   6. MERMAID.JS GRAFICOS (NUEVO)
+   ========================================= */
+.gemini-mermaid-container {
+    width: 100% !important;
+    max-height: 60vh !important;
+    overflow: hidden !important; /* Ahora el scroll es virtual (tipo mapa) */
+    position: relative !important;
+    text-align: center !important;
+    background-color: var(--gem-sys-color--surface-container-low) !important;
+    border: 1px solid var(--gem-sys-color--outline-variant) !important;
+    border-radius: 12px !important;
+    padding: 0 !important; /* Eliminamos el padding para que el diagrama llegue a los bordes al navegar */
+    margin: 16px 0 !important;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.03) !important;
+    cursor: grab !important;
+    user-select: none !important; /* Evitar selección azul al arrastrar */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.gemini-mermaid-container:active {
+    cursor: grabbing !important;
+}
+
+/* Scrollbar personalizado integrado con Gemini */
+.gemini-mermaid-container::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+.gemini-mermaid-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+.gemini-mermaid-container::-webkit-scrollbar-thumb {
+    background: var(--gem-sys-color--outline-variant);
+    border-radius: 5px;
+    border: 2px solid var(--gem-sys-color--surface-container-low);
+}
+.gemini-mermaid-container::-webkit-scrollbar-thumb:hover {
+    background: var(--gem-sys-color--on-surface-variant);
+}
+
+.gemini-mermaid-container svg {
+    max-width: none !important;
+    height: auto !important;
+    display: block !important;
+    transform-origin: 0 0; /* Punto crítico para la matemática del zoom */
+    pointer-events: none; /* Dejamos que el contenedor gestione los eventos de ratón */
+}
+
+/* ========================================================================= */
+/* DYNAMIC INTERACTIVE FORMS UI */
+/* ========================================================================= */
+
+.gemini-dynamic-form-container {
+    background: var(--gem-sys-color--surface, #fcfcfc);
+    border: 1px solid var(--gem-sys-color--outline-variant, #e0e0e0);
+    border-radius: 12px;
+    padding: 12px; /* Reducido de 16px */
+    margin: 12px 0; /* Reducido */
+    max-width: 800px;
+    font-family: var(--gem-sys-typescale-body-m-font, "Google Sans", sans-serif);
+    animation: fadeInForm 0.4s ease-out forwards;
+}
+
+@keyframes fadeInForm {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.gemini-dynamic-form-container .form-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px; /* Más compacto */
+    margin-bottom: 8px; /* Reducido */
+    padding-bottom: 6px; /* Reducido */
+}
+
+.gemini-dynamic-form-container .form-badge {
+    background: #e6f4ea;
+    color: #1e8e3e;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    width: max-content;
+}
+
+.gemini-dynamic-form-container .form-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gem-sys-color--on-surface, #1f1f1f);
+}
+
+.gemini-dynamic-form-container .form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* Reducido de 12px */
+}
+
+.gemini-dynamic-form-container .form-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px; /* Reducido */
+    border: 1px solid var(--gem-sys-color--outline-variant, #e0e0e0);
+    padding: 8px 10px; /* Reducido de 12px */
+    border-radius: 8px;
+}
+
+.gemini-dynamic-form-container .form-field-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gem-sys-color--on-surface-variant, #444);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.gemini-dynamic-form-container .form-input-text,
+.gemini-dynamic-form-container .form-input-textarea,
+.gemini-dynamic-form-container .form-input-select {
+    width: 100%;
+    padding: 6px 10px; /* Sensación de Densidad Superior */
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--gem-sys-color--on-surface, #1f1f1f);
+    background: transparent;
+    border: 1px solid var(--gem-sys-color--outline-variant, #ccc);
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.gemini-dynamic-form-container .form-input-text:focus,
+.gemini-dynamic-form-container .form-input-textarea:focus,
+.gemini-dynamic-form-container .form-input-select:focus {
+    outline: none;
+    border-color: var(--gem-sys-color--primary, #1a73e8);
+}
+
+.gemini-dynamic-form-container .form-input-textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.gemini-dynamic-form-container .form-chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.gemini-dynamic-form-container .form-chip-btn {
+    background: transparent;
+    color: var(--gem-sys-color--on-surface, #1f1f1f);
+    border: 1px solid var(--gem-sys-color--outline-variant, #ccc);
+    padding: 6px 14px;
+    font-size: 13px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.gemini-dynamic-form-container .form-chip-btn:hover {
+    background: var(--gem-sys-color--surface-variant, #f1f3f4);
+}
+
+.gemini-dynamic-form-container .form-chip-btn.selected {
+    background: #e8f0fe;
+    color: #1a73e8;
+    border-color: #1a73e8;
+    font-weight: 500;
+}
+
+.gemini-dynamic-form-container .form-footer {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+}
+
+.gemini-dynamic-form-container .form-submit-btn {
+    background: transparent;
+    color: var(--gem-sys-color--on-surface, #1f1f1f);
+    border: 1px solid var(--gem-sys-color--outline-variant, #a0a0a0);
+    padding: 8px 24px; /* Más compacto */
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+    width: 100%;
+}
+
+.gemini-dynamic-form-container .form-submit-btn:hover {
+    background: var(--gem-sys-color--surface-variant, #f1f3f4);
+}
+
+@media (prefers-color-scheme: dark) {
+    .gemini-dynamic-form-container .form-badge {
+        background: #1e3a24;
+        color: #81c995;
+    }
+    .gemini-dynamic-form-container .form-chip-btn.selected {
+        background: #1e283b;
+        color: #8ab4f8;
+        border-color: #8ab4f8;
+    }
+}
+/* ========================================================================= */
+/* UI WIDGETS RENDERING UI */
+/* ========================================================================= */
+
+.gemini-ui-widget-container {
+    background: var(--gem-sys-color--surface, #fcfcfc);
+    border: 1px solid var(--gem-sys-color--outline-variant, #e0e0e0);
+    border-radius: 12px;
+    margin: 16px 0;
+    width: 100%;
+    min-height: 100px; /* Asegura que no sea invisible si el iframe tarda en redimensionar */
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    animation: fadeInWidget 0.4s ease-out forwards;
+}
+
+@keyframes fadeInWidget {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.gemini-ui-widget-frame {
+    display: block;
+    width: 100%;
+    border: none;
+    background: transparent;
+}
